@@ -121,6 +121,7 @@ ANONYMOUS:
           Minimum Edge Length: 1.5 # min desired edge length in physical space
           Maximum Edge Length: 30.0 # max desired edge length in physical space
           Write VTK Files: true # write VTK files before and after adaptation
+          Write Omega_h Files: false # write Omega_h .osh files before and after adaptation
           Verbose: true # write additional mesh adaptation info to stdout
         Required Fields Info:
           Number Of Fields: 8

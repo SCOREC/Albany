@@ -898,6 +898,11 @@ adapt (const Teuchos::RCP<AdaptationData>& adaptData)
   auto& adapt_params = getAdaptParams();
   const auto verbose = adapt_params.get<bool>("Verbose",false);
   const auto writeVtk = adapt_params.get<bool>("Write VTK Files",false);
+  const auto writeOsh = adapt_params.get<bool>("Write Omega_h Files",false);
+
+  if( writeOsh ) {
+    Omega_h::binary::write("before_adapt" + std::to_string(adaptCount) + ".osh", ohMesh.get());
+  }
 
   if( writeVtk ) {
     if (ohMesh->dim() == 1 and adapt_params.isParameter("Indicator Field Name")) {
@@ -1010,8 +1015,6 @@ adapt (const Teuchos::RCP<AdaptationData>& adaptData)
   if( writeVtk ) {
     std::string afterAdaptName = "after_adapt" + std::to_string(adaptCount) + ".vtk";
     writeVtkFile(afterAdaptName, ohMesh->dim());
-    std::string afterAdaptNameOsh = "after_adapt" + std::to_string(adaptCount) + ".osh";
-    Omega_h::binary::write(afterAdaptNameOsh, ohMesh.get());
   }
 
   //adaptation requires ghosting and calls to adapt() don't preserve it
@@ -1037,6 +1040,10 @@ adapt (const Teuchos::RCP<AdaptationData>& adaptData)
     // so those tags are necessarily missing from it.
     std::string name = "after_adapt_sets" + std::to_string(adaptCount) + ".vtk";
     writeVtkFile(name, ohMesh->dim());
+  }
+
+  if( writeOsh ) {
+    Omega_h::binary::write("after_adapt" + std::to_string(adaptCount) + ".osh", ohMesh.get());
   }
 
   auto omegah_mfa = Teuchos::rcp_dynamic_cast<OmegahMeshFieldAccessor>(m_mesh_struct->get_field_accessor());
