@@ -108,7 +108,7 @@ ANONYMOUS:
           #   Increasing it results in larger mesh elements;
           #   this is a (nonlinear) scaling factor on the resulting
           #   size field.
-          Adapt Ratio: 0.02
+          Adapt Ratio: 0.029
           # Error Thresold:
           #  SPR computes the sum of error norms raised to the power
           #  (2d/(2p+d)) over all elements, where d is the mesh
@@ -118,7 +118,7 @@ ANONYMOUS:
           #  before mesh adaptation is triggered;
           #  i.e., `if (error > threshold) runMeshAdaptation(...)` .
           Error Threshold: 0.3
-          Minimum Edge Length: 1.5 # min desired edge length in physical space
+          Minimum Edge Length: 0.5 # min desired edge length in physical space
           Maximum Edge Length: 30.0 # max desired edge length in physical space
           Write VTK Files: true # write VTK files before and after adaptation
           Write Omega_h Files: true # write Omega_h .osh files before and after adaptation
