@@ -165,6 +165,14 @@ if (ALBANY_BUILD_XML_YAML_CONVERTERS)
     "${TeuchosParameterList_INCLUDE_DIRS};${TeuchosParameterList_TPL_INCLUDE_DIRS}")
 endif()
 
+# Omega_h mesh utility: scale a mesh's size field and adapt the mesh to it.
+# It only uses Omega_h, so it does not link against the Albany libraries.
+if (ENABLE_OMEGAH)
+  add_executable(omegahScaleAdapt utility/omegahScaleAdapt.cpp)
+  target_link_libraries(omegahScaleAdapt PUBLIC Omega_h::omega_h)
+  install(TARGETS omegahScaleAdapt RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+endif()
+
 #problems
 list (APPEND SOURCES
   problems/Albany_AbstractProblem.cpp
